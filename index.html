@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Promise Demo</title>
+</head>
+<body>
+  <h2>JavaScript Promise Example</h2>
+  <button onclick="loadData()">Load Data</button>
+  <p id="result"></p>
+
+  <script>
+    function fetchData() {
+      return new Promise((resolve, reject) => {
+        setTimeout(() => {
+          const success = true; // change this to false to test reject case
+          if (success) {
+            resolve("✅ Data loaded successfully!");
+          } else {
+            reject("❌ Failed to load data.");
+          }
+        }, 2000);
+      });
+    }
+
+    function loadData() {
+      document.getElementById("result").innerText = "⏳ Loading...";
+      fetchData()
+        .then(message => document.getElementById("result").innerText = message)
+        .catch(error => document.getElementById("result").innerText = error);
+    }
+  </script>
+</body>
+</html>
